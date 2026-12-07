@@ -1,5 +1,6 @@
 import json
-from groq import Groq
+import os
+from groq import BadRequestError, Groq
 
 MODEL = "openai/gpt-oss-20b"
 
@@ -9,10 +10,21 @@ def ask_groq(prompt):
     result = client.chat.completions.create(
         model=MODEL,
         messages=[{"role": "user", "content": prompt}],
-        response_format={"type": "json_object"},
-        max_completion_tokens=2000
+        response_format={
+    "type": "json_schema",
+    "json_schema": {
+        "name": "meal_plan",
+        "strict": True,
+        "schema": PLAN_SCHEMA
+    }
+},
+max_completion_tokens=4096
     )
     return result.choices[0].message.content
+    with urlopen(request, timeout=45) as response:
+        result = json.load(response)
+
+    return result["choices"][0]["message"]["content"]
 
 RECIPE_SCHEMA = {
     "type": "object",
@@ -61,6 +73,10 @@ Questionnaire answers:
 Response schema:
 {json.dumps(PLAN_SCHEMA)}
 
+Use other_details as meal preferences in plain language.
+If the diet choice is Other, use the note to understand the person's request.
+For example, "little oily" means use less oil when cooking.
+Keep every required field in the response schema.
 Use the notes in other_details as extra preferences for their matching questions.
 Treat an allergy note as an ingredient exclusion. Keep the required three-meal JSON format.
 """
@@ -81,7 +97,10 @@ if __name__ == "__main__":
     }
 
     print("Generating a meal plan...")
-    plan = generate_plan(test_answers)
-
+    try:
+        plan = generate_plan(test_answers)
+    except BadRequestError as error:
+        print(error.response.text)
+        raise SystemExit(1)
     print(json.dumps(plan, indent=2))
     print("Breakfast name:", plan["breakfast"]["name"])
