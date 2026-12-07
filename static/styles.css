@@ -1,8 +1,9 @@
 body{
-    front-family: system-ui, sans-serif;
-    max-width: 36rem;
-    margin: 3rem auto;
-    padding: 0 1rem;
+    background-color: #e4f2e3;
+    background-image: url("background.webp");
+    background-position: top center;
+    background-repeat: repeat;
+    background-size: 370px auto;
 }
 
 fieldset{
@@ -52,4 +53,130 @@ button{
     color: #356144;
     font-weight: bold;
     text-transform: capitalize;
+}
+
+body {
+    font-family: "DM Sans", Arial, sans-serif;
+    color: #20382a;
+    line-height: 1.6;
+    max-width: 56rem;
+    margin: 2rem auto;
+    padding: 0 1rem 2rem;
+}
+
+.intro-banner {
+    background-color: #1f5b3b;
+    color: #fffdf4;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border-radius: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.intro-banner h1 {
+    font-family: "Ribeye Marrow", Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 0 0 1rem;
+}
+
+.intro-banner p {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+    font-weight: 700;
+    max-width: 38rem;
+    margin: 0;
+}
+
+#progress {
+    font-weight: 700;
+}
+
+#diet-form {
+    background-color: #fff;
+    border: 1px solid #d8e6da;
+    border-radius: 1.25rem;
+    padding: clamp(1rem, 4vw, 1.75rem);
+    margin-top: 1rem;
+}
+
+#diet-form fieldset {
+    border: 0;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+#question-text {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+#choices label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.6rem;
+}
+
+#choices label:hover {
+    background-color: #f0f7ed;
+}
+
+#choices input {
+    accent-color: #1f5b3b;
+}
+
+#other-input {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 24rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #74937c;
+    border-radius: 0.5rem;
+    font: inherit;
+}
+
+button {
+    background-color: #f8d86c;
+    color: #2d2919;
+    border: 1px solid #c5a33d;
+    border-radius: 999px;
+    padding: 0.6rem 1rem;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background-color: #f2c64b;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #1f5b3b;
+    outline-offset: 3px;
+}
+
+#meal-plan-title,
+.meal-card h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 700;
+}
+
+.meal-card {
+    background-color: #dcefdc;
+    color: #20382a;
+    border: 1px solid #a9c9ad;
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+}
+
+.meal-card h3 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 0.4rem 0;
 }
