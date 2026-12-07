@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NutriSync Meal Planner</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/chat.js" defer></script>
+</head>
+<body>
+    <h1>Welcome to NutriSync: Your AI Meal Planning Assistant</h1>
+    <p>Our AI Assistant is here to help you design the perfect breakfast, lunch, and dinner meal plan based on your dietary preferences and time constraints. </p>
+    <p id="progress"></p>
+    <div id="chat-history"></div>
+    <button id="restart-button" type="button">Start over</button>
+
+    <form id="diet-form">
+        <fieldset>
+            <legend id="question-text"></legend>
+            <div id="choices"></div>
+            <div id="other-details" hidden>
+                <label for="other-input">Please specify</label>
+                <input id="other-input" type="text" maxlength="200" disabled>
+            </div>
+        </fieldset>
+        <button id="back-button" type="button">Back</button>
+        <button id="next-button" type="submit">Continue</button>
+    </form>
+    <p id="message"></p>
+    <button id="retry-button" type="button" hidden>Try again</button>
+    <section id="meal-plan" aria-labelledby="meal-plan-title" hidden>
+        <h2 id="meal-plan-title">Your AI-generated meal plan</h2>
+        <div id="meal-cards"></div>
+    </section>
+</body>
